@@ -1,4 +1,4 @@
-![](https://cdn.discordapp.com/attachments/909496947419775016/1146548034453385368/GitWikiBanner.png)
+![](https://cdn.discordapp.com/attachments/909496947419775016/1146548435080724544/GitWikiBanner.png)
 Welcome to the Kingdoms_Edge wiki!
 
 Here will be the C++ code explained and maybe later the Blueprint systems. 
