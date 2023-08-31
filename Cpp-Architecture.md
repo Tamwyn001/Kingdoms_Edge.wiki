@@ -68,7 +68,7 @@ These are Engine interal classes that discribes a delegate. We use them to store
 We define here the following documentation attributes:
 * [Delegate Handle.Name] : The name of the delegate like "OnSessionCreated"
 
-### Notation
+### 🖊️ Notation
 * Instanciate `FDelagateHandle [Delegate Handle.Name]Delagatehandle`
 
 
@@ -103,7 +103,7 @@ When the session is created, we want to unlink this delegate in order to save so
 
 
 
-### Notation
+### 🖊️ Notation
 We usely have the following notation:
 * Linking `Add[API Delegate.Name]Delegate_Handle`
 * Delegate the [Handle Function] : `F[API Delegate.Name]`
@@ -194,7 +194,7 @@ We define here the following documentation attributes:
 * [Handle Function.name] : The friendly name of the function like "OnSessionCreated"
 
 In the corps of the definition we can find the unlinking of the [API Delegates] and the execution of the [BP Delegates].
-### Notation
+### 🖊️ Notation
 
      void Handle[Handle Function.name]Complete(params);
 
@@ -211,7 +211,7 @@ The main use is to pass informations inside a [BP Delegate] like `FTamBPOnlinePa
 We define here the following documentation attributes:
 * [BP Struct.name] : The name of the struct like "UserOnlineAccount"
 * [BP Struct.class] : The actual struct class in form `TamBP[BP Struct.name]`
-### Notation 
+### 🖊️ Notation 
 To decalre a struct we can just 
 
      STRUCT(BlueprintType)
