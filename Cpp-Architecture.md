@@ -38,13 +38,13 @@ These functions need to send request to the EOS servers and because of the laten
 
 Here is the architechture:
 
-    void UEOS_Gameinstance::[BP Exposed Function](FTamBP[BP Delegate.Name], [Input Parameters])
+    void UEOS_Gameinstance::[BP Exposed Function]([[BP Delegate]](https://github.com/Tamwyn001/Kingdoms_Edge/wiki/Cpp-Architecture#bp-delegate), [[Input Parameters]](https://github.com/Tamwyn001/Kingdoms_Edge/wiki/Cpp-Architecture#input-parameter))
     {
        Get the subsystem
        Get the interface(s)
 
-       Link [BP Delegate]
-       Link [Delegate Handle] to the [API Delegate]([Handle Function])
+       [Link [BP Delegate]](https://github.com/Tamwyn001/Kingdoms_Edge/wiki/Cpp-Architecture#%EF%B8%8F-linking-a-bp-delegate)
+       [Link [Delegate Handle] to the [API Delegate]([Handle Function])](https://github.com/Tamwyn001/Kingdoms_Edge/wiki/Cpp-Architecture#%EF%B8%8F--link-to-a-handle-function)
        Call the API function
 
        return;
@@ -54,9 +54,9 @@ Here is the architechture:
     {
        Get the subsystem
        Get the interface(s)
-       Unlink [API Delegate]([Handle Function])
+       [Unlink [API Delegate]([Handle Function])](https://github.com/Tamwyn001/Kingdoms_Edge/wiki/Cpp-Architecture#--unlink-from-an-handle-function)
        Reset [Delegate Handle] 
-       Execute [BP Delegate]
+       [Execute [BP Delegate]](https://github.com/Tamwyn001/Kingdoms_Edge/wiki/Cpp-Architecture#--executing-a-bp-delegate)
        
        return;
      }
@@ -82,6 +82,10 @@ We define here the following documentation attributes:
 ### 🖊️ Notation
 * Instanciate `FDelagateHandle [Delegate Handle.Name]Delagatehandle`
 
+### Free Memory
+After a callback we need to free some memory. To empty this delegate we use:
+
+     FDelegateHandle::Reset()
 
 ## 📬 [API Delegate]
 The API Delegates are classes that the server calls when he wants to send the result of a request (callback). They are provided under the Interfaces.
