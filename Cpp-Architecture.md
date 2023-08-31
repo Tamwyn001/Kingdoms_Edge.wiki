@@ -274,3 +274,30 @@ We have
 * `FTamBPUserOnlineAccount()` is the constructor. It´s sometimes usefull to "transform" a cpp class to an exposed structure inside a [Handle Function] before passing it to the [BP Delegate] like:
 
      [BP Delegate].ExecuteIfBound(TamBPUserOnlineAccount(Identity->GetUserAccount(..))).
+
+## Blueprint exposed enums
+After the complition of an API function callback, the servers somethimes tells us in form of an enumeration if the callstack was sucessfully executed and the specification of the execution.
+For exemple we have after a member leaves a party as exiting reason:
+* Unknow
+* Left
+* Removed
+* Kicked
+
+The engine allready has his own enums for it, so we just need to create Blueprint exposed enums that can translate it and pass infos to the Blueprint.
+
+We define here the following documentation attributes:
+* [BP Enum.name] : The name of the struct like "MemberExitedReason". We usealy take the engie enum class and removes the E at the front.
+* [BP Enum.class] : Tha actual enum class in form of `ETamBP[BP Enum.name]`
+## 🖊️ Notation
+
+     UENUM(BlueprintType)
+     enum class ETamBPMemberExitedReason : uint8
+
+     {
+	Unknown= static_cast<uint8>(EMemberExitedReason::Unknown),
+	Left = static_cast<uint8>(EMemberExitedReason::Left),
+	Removed = static_cast<uint8>(EMemberExitedReason::Removed),
+	Kicked = static_cast<uint8>(EMemberExitedReason::Kicked)
+     };
+
+To oparate the translation we cast the value of the source enum to an `uint8`. It´s kind of trival 😄.
