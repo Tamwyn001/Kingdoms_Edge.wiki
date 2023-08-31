@@ -72,9 +72,9 @@ Sometimes the [Handle Function] isn´t bound to an [API Delegate] but passed dir
 
 More explanation in [Handle Function].
 
-# Data Type
+# 📊 Data Type
 
-## [Delegate Handle]
+## 📩 [Delegate Handle]
 These are Engine interal classes that discribes a delegate. We use them to store an [API delegate] (see later).
 We define here the following documentation attributes:
 * [Delegate Handle.Name] : The name of the delegate like "OnSessionCreated"
@@ -83,13 +83,13 @@ We define here the following documentation attributes:
 * Instanciate `FDelagateHandle [Delegate Handle.Name]Delagatehandle`
 
 
-## [API Delegate]
+## 📬 [API Delegate]
 The API Delegates are classes that the server calls when he wants to send the result of a request (callback). They are provided under the Interfaces.
 We will here take the exemple of `IOnlineSessionPtr::CreateSession()`.
 We define here the following documentation attributes:
 * [API Delegate.Name] : The name of the delegate like "OnLoginComplete"
 
-### Link to a [Handle Function]
+### 🖇️  Link to a [Handle Function]
 When the callback is fired, we need to execute a methode to handle the result. There we link a [Handle Function].
 (*)
 
@@ -107,7 +107,7 @@ We need to store this in an [Delegate Handle].
 
      this->CreateSessionDelegateHandle = .. (*)
 
-### Unlink from an [Handle Function]
+### 📎  Unlink from an [Handle Function]
 When the session is created, we want to unlink this delegate in order to save some memory.
 
      Session->ClearOnCreateSessionCompleteDelegate_Handle(this->[Delegate Handle]);
@@ -164,7 +164,7 @@ We then need to instanciate the delegate in the class after the declaration:
      UPROPERTY()
      [BP Delegate.class] [BP Delegate.var];
 
-### Linking a [BP Delegate]
+### 🖇️ Linking a [BP Delegate]
 To link the delegate we need to pass a reference to a Blueprint custom event with the same signature (= arguments) as the [BP Delegate].
 Useally these Delegates are linked just before calling an API function and after a successfull get of the interface:
      
@@ -186,7 +186,7 @@ Where:
 
 This means, the linking is just the direct set of the cpp varaible by the BP exposed delegate so we don´t need to clear the delegate after the execution then the populated variable is unique. Will not be called twice as [API Delegate] could do. 
 		
-### Executing a [BP Delegate]
+### 📯  Executing a [BP Delegate]
 Once the delegate bound and the API function executed we can notify the Blueprint when the [Function Handle] is called back by the [API Delegate] from the EOS server.
 
 Usealy the [BP Delegate] parameters are the arguements of the [Function Handle]. Sometimes the signature of the [API Delegate] are a bit useless to return to the Blueprint so we don´t pass them to the [BP Delegate].
@@ -200,7 +200,7 @@ The syntax to execute the delegate is:
 
 Where here the `[BP Delegate.param_1.class]` was a `bool `and `[BP Delegate.param_2.class]` an `int32`.
 
-## [Handle Function]
+## 📮 [Handle Function]
 These are the c++ linked functions to the [API Delegate] that recieve the callback from the EOS servers. They are not Blueprint exposed.
 Her parameters must fit the signature of the [API Delegate]. They are used to fire the [BP Delegate] to let the blueprint know of the callback of the EOS Server.
 They are usely declared after all the `UFUNCTION()`s and next to the `FDelegateHandle` that will store the delegate created from the linking of 
@@ -226,7 +226,7 @@ As sayed in the architecture tab, the [Handle Function] is sometimes not explici
 
 No [API Delegate] unlinking is necessary as we didn´t linked anything.
 
-## [BP Struct]
+## 🧾 [BP Struct]
 The Blueprint Structures are used to expose or pass variables that are not supposed to be exposed. They are defined in the header `.h`.
 
 The main use is to pass informations inside a [BP Delegate] like `FTamBPOnlinePartyId`, `FTamBPOnlineFriend`, `FTamBPSessionSearchResultInfos` etc that can be later called by other Blueprint functions. Sometimes the content od structure isn´t editable in Blueprint.
@@ -279,7 +279,7 @@ We have
 
      [BP Delegate].ExecuteIfBound(TamBPUserOnlineAccount(Identity->GetUserAccount(..))).
 
-## Blueprint exposed enums
+## 🔖  Blueprint exposed enums
 After the complition of an API function callback, the servers somethimes tells us in form of an enumeration if the callstack was sucessfully executed and the specification of the execution.
 For exemple we have after a member leaves a party as exiting reason:
 * Unknow
