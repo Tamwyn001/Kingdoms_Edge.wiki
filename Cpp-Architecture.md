@@ -70,27 +70,31 @@ We define here the following documentation attributes:
 
 ### Link to a [Handle Function]
 When the callback is fired, we need to execute a methode to handle the result. There we link a [Handle Function].
+(*)
 
-    Session->AddOnCreateSessionCompleteDelegate_Handle(FOnCreateSessionComplete::FDelegate::
+     Session->AddOnCreateSessionCompleteDelegate_Handle(FOnCreateSessionComplete::FDelegate::
 				CreateUObject(this, &UEOS_Gameinstance::HandleCreateSessionCompleted));
 We can here break down the elements:
 * `AddOnCreateSessionCompleteDelegate_Handle` is the [API Delegate]
 * `FOnCreateSessionComplete` will create a delegate with requested inputs with a [Handle Function] that matches these inputs. Therefore we use 
     
-    FOnCreateSessionComplete::FDelegate::CreateUObject(this, &UEOS_Gameinstance::[Handle Function])
+     FOnCreateSessionComplete::FDelegate::CreateUObject(this, &UEOS_Gameinstance::[Handle Function])
+We need to store this in an [Delegate Handle].
+     this->CreateSessionDelegateHandle = .. (*)
 
 ### Unlink from an [Handle Function]
 When the session is created, we want to unlink this delegate in order to save some memory.
 
-Session->ClearOnCreateSessionCompleteDelegate_Handle(this->[Handle Function]);
+     Session->ClearOnCreateSessionCompleteDelegate_Handle(this->[Delegate Handle]);
 
 ### Notation
 We usely have the following notation:
 * Linking `Add[API Delegate.Name]Delegate_Handle`
-* Delegate the [Handle Function] : F[API Delegate.Name]
+* Delegate the [Handle Function] : `F[API Delegate.Name]`
 * Unlinking `Clear[API Delegate.Name]Delegate_Handle`
 
 ## [Delegate Handle]
+These are Engine interal classes that discribes a delegate. We use them to store an API delegate.
 ## [Input Parameters]
 ## [BP Delegate]
 ## [Handle Function]
