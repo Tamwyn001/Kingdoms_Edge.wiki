@@ -1,10 +1,10 @@
 ![](https://cdn.discordapp.com/attachments/909496947419775016/1146548435080724544/GitWikiBanner.png)
-Welcome to the Kingdoms_Edge wiki!
+Welcome to the Kingdom's Edge wiki!
 
 Here will be the C++ code explained and maybe later the Blueprint systems. 
 
 # C++ code
-Here will I write in wich format the methodes are written. What do we have to expose a c++ function to Blueprint, what should we call.
+Here I'll write in which format the methodes are written. What do we have to do ti expose a c++ function to Blueprint, what should we call...
 Go to [Cpp Architecture](https://github.com/Tamwyn001/Kingdoms_Edge/wiki/Cpp-Architecture) page!
 
 # Blueprint
