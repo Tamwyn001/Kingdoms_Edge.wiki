@@ -109,8 +109,8 @@ We usely have the following notation:
 These are Unreal Engine C++ conventions for methodes inputs. They handle both inputs and outputs of a Blueprint funcrion.
 We define here the following documentation attributes:
 
-* [Input Parameters.Name] : The name of the input like "OnLoginComplete"
-* [Input Parameters.Class] : The class of the input like "FDelegateEOSSessionCreated"
+* [Input Parameters.Name] : The name of the input like "OnLoginComplete", "Error Str", "LocalUserNum"
+* [Input Parameters.Class] : The class of the input like `FDelegateEOSSessionCreated`, `bool`, `FString`
 
 We use the following sytaxein the argument of an Blueprint exposed methode.
 
