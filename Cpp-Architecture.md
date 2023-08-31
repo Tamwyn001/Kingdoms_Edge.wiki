@@ -112,10 +112,10 @@ We define here the following documentation attributes:
 * [Input Parameters.Name] : The name of the input like "OnLoginComplete"
 * [Input Parameters.Class] : The class of the input like "FDelegateEOSSessionCreated"
 
-We use the following syntqc in the qrgument of an Blueprint exposed methode.
+We use the following sytaxein the argument of an Blueprint exposed methode.
 
-* Input: const [BP_Input Parameter.Class] [BP_Input Parameter.Name], ...
-* Outputs [BP_Input Parameter.Class] [BP_Input Parameter.Name]&, ..
+* Input: `const [BP_Input Parameter.Class] [BP_Input Parameter.Name], ...`
+* Outputs `[BP_Input Parameter.Class] [BP_Input Parameter.Name]&, ..`
 
 
 ## [BP Delegate]
