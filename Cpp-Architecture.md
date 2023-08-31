@@ -210,11 +210,12 @@ The main use is to pass informations inside a [BP Delegate] like `FTamBPOnlinePa
 
 We define here the following documentation attributes:
 * [BP Struct.name] : The name of the struct like "UserOnlineAccount"
+* [BP Struct.class] : The actual struct class in form `TamBP[BP Struct.name]`
 ### Notation 
 To decalre a struct we can just 
 
      STRUCT(BlueprintType)
-          struct FTamBP[BP Struct.name]
+          struct [BP Struct.class]
      {
 	 GENERATED_USTRUCT_BODY()
      ...
@@ -223,6 +224,11 @@ To decalre a struct we can just
 In the previous code we have:
 * `STRUCT(BlueprintType)` is the engine macro to define a Blueprint exposed structure as we normaly find in the editor
 * `GENERATED_USTRUCT_BODY()` is requierd by the compiler.
+
+And to instanciate:
+
+     [BP Struct.class] MyStruct;
+
 
 Here is the exemple for the online account:
 
@@ -241,9 +247,11 @@ Here is the exemple for the online account:
 	 }
      };
 
-That we can later pass to the GetuserInfos() to retrive the nickname for exemple.
+That we can later pass to the `GetuserInfos()` Blueprint function to retrive the nickname for exemple.
 
 We have
 * `FTamBPUserOnlineAccount` is the [BP Struct.class]
 * `TSharedPtr<FUserOnlineAccount> UserAccountInfo` is the content of the struct. We can add as much variable as we wish. If we want to expose these variables in Blueprint, we can use the macro `UPROPERTY(BlueprintReadWrite, EditAnywhere)` on the line before. A good exemple is the `FTamBPSessionSettings`.
-* `FTamBPUserOnlineAccount()` is the constructor. It´s sometimes usefull to "transform" a cpp class to an exposed structure inside a [Handle Function] before passing it to the [BP Delegate].
+* `FTamBPUserOnlineAccount()` is the constructor. It´s sometimes usefull to "transform" a cpp class to an exposed structure inside a [Handle Function] before passing it to the [BP Delegate] like:
+
+     [BP Delegate].ExecuteIfBound(TamBPUserOnlineAccount(Identity->GetUserAccount(..))).
