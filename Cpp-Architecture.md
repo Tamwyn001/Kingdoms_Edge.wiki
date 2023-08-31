@@ -168,7 +168,7 @@ Where:
 * `FDelegateEOSSessionCreated OnSessionCreated` is an [BP Delegate.class] with its [BP Delegate.var] exposed to the blueprint.
 * `DelegateEOSSessionCreated` is the [BP Delegate.class] interal to the cpp code.
 
-This means, the linking is just the direct set of the cpp varaible by the BP exposed delegate.
+This means, the linking is just the direct set of the cpp varaible by the BP exposed delegate so we don´t need to clear the delegate after the execution then the populated variable is unique. Will not be called twice as [API Delegate] could do. 
 		
 ### Executing a [BP Delegate]
 Once the delegate bound and the API function executed we can notify the BLueprint when the [Function Handle] is called back by the [API Delegate] from the EOS server.
@@ -178,13 +178,24 @@ The syntax to execute the delegate is:
 
      void UEOS_Gameinstance::HandleCreateSessionCompleted(const FName SessionName, const bool bWasSuccessful)
      {
-	 ...
-	 DelegateEOSSessionCreated.ExecuteIfBound(bWasSuccessful,-1);
+	  ...
+	  DelegateEOSSessionCreated.ExecuteIfBound(bWasSuccessful,-1);
      }
 
 Where here the `[BP Delegate.param_1.class]` was a `bool `and `[BP Delegate.param_2.class]` an `int32`.
 
-
 ## [Handle Function]
-## [Handle Parameters]
+These are the c++ linked functions to the [API Delegate] that recieve the callback from the EOS servers. They are not Blueprint exposed.
+Her parameters must fit the signature of the [API Delegate].
+They are usely declared after all the `UFUNCTION()`s and next to the `FDelegateHandle` that will store the delegate created from the linking of 
+[Handle Function] to the [API Delegate].
+
+We define here the following documentation attributes:
+* [Handle Function.name] : The friendly name of the function like "OnSessionCreated"
+
+In the corps of the definition we can find the unlinking of the [API Delegates] and the execution of the [BP Delegates].
+### Notation
+
+     void Handle[Handle Function.name]Complete(params)
+
 ## [BP Structs]
