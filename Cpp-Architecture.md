@@ -43,8 +43,9 @@ Here is the architechture:
        Get the subsystem
        Get the interface(s)
 
-       [Link [BP Delegate]](https://github.com/Tamwyn001/Kingdoms_Edge/wiki/Cpp-Architecture#%EF%B8%8F-linking-a-bp-delegate)
-       [Link [Delegate Handle] to the [API Delegate]([Handle Function])](https://github.com/Tamwyn001/Kingdoms_Edge/wiki/Cpp-Architecture#%EF%B8%8F--link-to-a-handle-function)
+[Link [BP Delegate]](https://github.com/Tamwyn001/Kingdoms_Edge/wiki/Cpp-Architecture#%EF%B8%8F-linking-a-bp-delegate)
+[Link [Delegate Handle] to the [API Delegate]([Handle Function])](https://github.com/Tamwyn001/Kingdoms_Edge/wiki/Cpp-Architecture#%EF%B8%8F--link-to-a-handle-function)
+
        Call the API function
 
        return;
@@ -54,9 +55,10 @@ Here is the architechture:
     {
        Get the subsystem
        Get the interface(s)
-       [Unlink [API Delegate]([Handle Function])](https://github.com/Tamwyn001/Kingdoms_Edge/wiki/Cpp-Architecture#--unlink-from-an-handle-function)
-       [Reset [Delegate Handle] ](https://github.com/Tamwyn001/Kingdoms_Edge/wiki/Cpp-Architecture#free-memory)
-       [Execute [BP Delegate]](https://github.com/Tamwyn001/Kingdoms_Edge/wiki/Cpp-Architecture#--executing-a-bp-delegate)
+       
+[Unlink [API Delegate]([Handle Function])](https://github.com/Tamwyn001/Kingdoms_Edge/wiki/Cpp-Architecture#--unlink-from-an-handle-function)
+[Reset [Delegate Handle] ](https://github.com/Tamwyn001/Kingdoms_Edge/wiki/Cpp-Architecture#free-memory)
+[Execute [BP Delegate]](https://github.com/Tamwyn001/Kingdoms_Edge/wiki/Cpp-Architecture#--executing-a-bp-delegate)
        
        return;
      }
