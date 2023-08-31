@@ -44,7 +44,7 @@ Here is the architechture:
        Get the interface(s)
 
        Link [BP Delegate]
-       Link [Delegate Handle] to the [API Delegate] with the [Handle Function]
+       Link [Delegate Handle] to the [API Delegate]([Handle Function])
        Call the API function
 
        return;
@@ -63,6 +63,19 @@ Here is the architechture:
 
 # Data Type
 ## [API Delegate]
+The API Delegates are classes that the server calls when he wants to send the result of a request (callback). They are provided under the Interfaces.
+We will here take the exemple of IOnlineSessionPtr::CreateSession().
+
+### Link to a [Handle Function]
+When the callback is fired, we need to execute a methode to handle the result. There we link a [Handle Function].
+    Session->AddOnCreateSessionCompleteDelegate_Handle(FOnCreateSessionComplete::FDelegate::
+				CreateUObject(this, &UEOS_Gameinstance::HandleCreateSessionCompleted));
+We can here break down the elements:
+* `AddOnCreateSessionCompleteDelegate_Handle` is the [API Delegate]
+* `FOnCreateSessionComplete` will create a delegate with requested inputs with a [Handle Function] that matches these inputs. Therefore we use 
+    FOnCreateSessionComplete::FDelegate::
+				CreateUObject(this, &UEOS_Gameinstance::[Handle Function])
+
 ## [Delegate Handle]
 ## [Input Parameters]
 ## [BP Delegate]
