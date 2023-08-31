@@ -24,7 +24,7 @@ The Interfaces provides a range of functions that can be splitted in three categ
 2. Adding a delegate for the asychronous tasks like `IdentityPtr->AddOnLogoutCompleteDelegate_Handle()`
 3. Deleting the delegate after the callback like `IdentityPtr->ClearOnLogoutCompleteDelegate_Handle()`
 
-## My Functions
+## My own functions
 There are two types of functions:
 1. Instantaneous
 2. Asynchronous with callbacks
@@ -123,7 +123,7 @@ We use the following sytaxein the argument of an Blueprint exposed methode.
 
 
 ## [BP Delegate]
-When the servers fires a delegate, we saw taht we cath it in th cpp code. At the moment, the blueprint isn´t able to notice that something happend. Therefore we can link a custom event to the function that will be executed by the cpp code, we the callback fires.
+When the servers fires a delegate, we saw taht we cath it in th cpp code. At the moment, the Blueprint isn´t able to notice that something happend. Therefore we can link a custom event to the function that will be executed by the cpp code, we the callback fires.
 
 We define here the following documentation attributes:
 * [BP Delegate.name] : The name of the delegate like "EOSSessionCreated"
@@ -165,13 +165,13 @@ Useally these Delegates are linked just before calling an API function and after
 
 Where:
 
-* `FDelegateEOSSessionCreated OnSessionCreated` is an [BP Delegate.class] with its [BP Delegate.var] exposed to the blueprint.
+* `FDelegateEOSSessionCreated OnSessionCreated` is an [BP Delegate.class] with its [BP Delegate.var] exposed to the Blueprint.
 * `DelegateEOSSessionCreated` is the [BP Delegate.class] interal to the cpp code.
 
 This means, the linking is just the direct set of the cpp varaible by the BP exposed delegate so we don´t need to clear the delegate after the execution then the populated variable is unique. Will not be called twice as [API Delegate] could do. 
 		
 ### Executing a [BP Delegate]
-Once the delegate bound and the API function executed we can notify the BLueprint when the [Function Handle] is called back by the [API Delegate] from the EOS server.
+Once the delegate bound and the API function executed we can notify the Blueprint when the [Function Handle] is called back by the [API Delegate] from the EOS server.
 
 Usealy the [BP Delegate] parameters are the arguements of the [Function Handle]. Sometimes the signature of the [API Delegate] are a bit useless to return to the Blueprint so we don´t pass them to the [BP Delegate].
 The syntax to execute the delegate is:
