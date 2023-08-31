@@ -55,13 +55,13 @@ Here is the architechture:
        Get the subsystem
        Get the interface(s)
        [Unlink [API Delegate]([Handle Function])](https://github.com/Tamwyn001/Kingdoms_Edge/wiki/Cpp-Architecture#--unlink-from-an-handle-function)
-       Reset [Delegate Handle] 
+       [Reset [Delegate Handle] ](https://github.com/Tamwyn001/Kingdoms_Edge/wiki/Cpp-Architecture#free-memory)
        [Execute [BP Delegate]](https://github.com/Tamwyn001/Kingdoms_Edge/wiki/Cpp-Architecture#--executing-a-bp-delegate)
        
        return;
      }
 
-Sometimes the [Handle Function] isn´t bound to an [API Delegate] but passed directly as arguemnt of the API function. This is the case of most `Party ` functions:
+Sometimes the [Handle Function] isn´t bound to an [API Delegate] but passed directly as arguemnt of the API function. This is the case of most `Party` functions:
 
      DelegateJoinPartyCompleted = OnJoined;
 				if (!Party->JoinParty(
