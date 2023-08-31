@@ -61,6 +61,17 @@ Here is the architechture:
        return;
      }
 
+Sometimes the [Handle Function] isn´t bound to an [API Delegate] but passed directly as arguemnt of the API function. This is the case of most `Party ` functions:
+
+     DelegateJoinPartyCompleted = OnJoined;
+				if (!Party->JoinParty(
+					*UserId,
+					PartyToJoin.GetParty(),
+					FOnJoinPartyComplete::CreateLambda([this](
+						[Input Params]) {[BP Delegate] execution, ...})))
+
+More explanation in [Handle Function].
+
 # Data Type
 
 ## [Delegate Handle]
@@ -187,7 +198,7 @@ Where here the `[BP Delegate.param_1.class]` was a `bool `and `[BP Delegate.para
 
 ## [Handle Function]
 These are the c++ linked functions to the [API Delegate] that recieve the callback from the EOS servers. They are not Blueprint exposed.
-Her parameters must fit the signature of the [API Delegate].
+Her parameters must fit the signature of the [API Delegate]. They are used to fire the [BP Delegate] to let the blueprint know of the callback of the EOS Server.
 They are usely declared after all the `UFUNCTION()`s and next to the `FDelegateHandle` that will store the delegate created from the linking of 
 [Handle Function] to the [API Delegate].
 
@@ -203,6 +214,8 @@ and,
 
      void UEOS_Gameinstance::Handle[Handle Function.name]Complete(params)
      {...}
+
+As sayed in the architecture tab, the [Handle Function] is sometimes not explicitely declared but passed directly as a parameter of the functions. If the API Function explicitely need an `FDelegateHandle` in the arguements, we skip the linking with the [API Delegate] and pass the [Handle Function] definition in the arguement.
 
 ## [BP Struct]
 The Blueprint Structures are used to expose or pass variables that are not supposed to be exposed. They are defined in the header `.h`.
