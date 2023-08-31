@@ -119,6 +119,18 @@ We use the following sytaxein the argument of an Blueprint exposed methode.
 
 
 ## [BP Delegate]
+When the servers fires a delegate, we saw taht we cath it in th cpp code. At the moment, the blueprint isn´t able to notice that something happend. Therefore we can link a custom event to the function that will be executed by the cpp code, we the callback fires.
+
+These delegates are classes that are initilasied by a macro according to the number of argument:
+     
+     DECLARE_DYNAMIC_DELEGATE_[Param]([BP Delegate.class], [BP Delegate.param_1.class], [BP Delegate.param_1.name],..)
+
+[Param] is the number of arguement of the delegate. The engine made macros implements:
+> OneParam
+>TwoParams
+>...
+>HeightParams
+
 ## [Handle Function]
 ## [Handle Parameters]
 ## [BP Structs]
