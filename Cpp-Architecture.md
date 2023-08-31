@@ -178,9 +178,10 @@ The syntax to execute the delegate is:
 
      void UEOS_Gameinstance::HandleCreateSessionCompleted(const FName SessionName, const bool bWasSuccessful)
      {
-	...
-	DelegateEOSSessionCreated.ExecuteIfBound(bWasSuccessful,-1);
+	 ...
+	 DelegateEOSSessionCreated.ExecuteIfBound(bWasSuccessful,-1);
      }
+
 Where here the `[BP Delegate.param_1.class]` was a `bool `and `[BP Delegate.param_2.class]` an `int32`.
 
 
