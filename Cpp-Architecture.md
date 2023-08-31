@@ -29,11 +29,11 @@ There are two types of functions:
 1. Instantaneous
 2. Asynchronous with callbacks
 
-### Instantaneous
+### ⏩ Instantaneous
 They read the cached data like getting the cached friend list, avatars, user files. There is also functions like IsPlayerLoggedIn etc.
 Here we just get the online subsytem, get the desired interface, call the function in the API and return the values.
 
-### Asynchronous 
+### 🕐 Asynchronous 
 These functions need to send request to the EOS servers and because of the latency can't directly return a value. Therefore we asign delegated functions, that will be fiered when the server responds. Exemple of asynchronous functions are `CreateParty()` , `SearchEOSSession()`, `WriteSavegameObjectAsEOSUserFile()`.
 
 Here is the architechture:
@@ -135,6 +135,8 @@ We use the following syntaxe for the of an Blueprint exposed arguements.
 
 
 ## [BP Delegate]
+![image](https://github.com/Tamwyn001/Kingdoms_Edge/assets/50194395/7d82d51e-cb23-4245-b2d1-33cf56e136b6)
+
 When the servers fires a delegate, we saw taht we cath it in th cpp code. At the moment, the Blueprint isn´t able to notice that something happend. Therefore we can link a custom event to the function that will be executed by the cpp code, we the callback fires.
 
 There are usealy declared after all the `[BP Strutc]`s and `[BP Enum]`s as there goal is to pass such infos to the Blueprint.
