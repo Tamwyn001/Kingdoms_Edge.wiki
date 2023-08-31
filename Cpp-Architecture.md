@@ -116,7 +116,8 @@ We define here the following documentation attributes:
 * [Input Parameters.Name] : The name of the input like "OnLoginComplete", "Error Str", "LocalUserNum"
 * [Input Parameters.Class] : The class of the input like `FDelegateEOSSessionCreated`, `bool`, `FString`
 
-We use the following sytaxein the argument of an Blueprint exposed methode.
+### 🖊️ Notation
+We use the following syntaxe for the of an Blueprint exposed arguements.
 
 * Input: `const [BP_Input Parameter.Class] [BP_Input Parameter.Name], ...`
 * Outputs `[BP_Input Parameter.Class] [BP_Input Parameter.Name]&, ..`
