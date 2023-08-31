@@ -196,6 +196,35 @@ We define here the following documentation attributes:
 In the corps of the definition we can find the unlinking of the [API Delegates] and the execution of the [BP Delegates].
 ### Notation
 
-     void Handle[Handle Function.name]Complete(params)
+     void Handle[Handle Function.name]Complete(params);
 
-## [BP Structs]
+and,
+
+     void UEOS_Gameinstance::Handle[Handle Function.name]Complete(params)
+     {...}
+
+## [BP Struct]
+The Blueprint Structures are used to expose or pass variables that are not supposed to be exposed. They are defined in the header `.h`.
+here is the exemple of the online account:
+
+     STRUCT(BlueprintType)
+     struct FTamBPUserOnlineAccount
+     {
+	GENERATED_USTRUCT_BODY()
+
+     public:
+	 TSharedPtr<FUserOnlineAccount> UserAccountInfo;
+
+	 FTamBPUserOnlineAccount()
+	 {}
+
+	 FTamBPUserOnlineAccount(TSharedPtr<FUserOnlineAccount> UserAccount)
+	 {
+	      UserAccountInfo = UserAccount;
+	 }
+     };
+
+Where
+* `STRUCT(BlueprintType)` is the engine macro to define a Blueprint exposed structure as we normaly find in the editor
+* `FTamBPUserOnlineAccount` is the [BP Struct.class]
+* `TSharedPtr<FUserOnlineAccount> UserAccountInfo` is the content of the struct. We can add as much variable as we wish. If we want to expose these variables in Blueprint, we can use the macro `UPROPERTY(BlueprintReadWrite, EditAnywhere)` on the line before. A good exemple is the `FTamBPSessionSettings`.
