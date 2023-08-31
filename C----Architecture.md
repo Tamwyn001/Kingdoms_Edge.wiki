@@ -25,5 +25,33 @@ The Interfaces provides a range of functions that can be splitted in three categ
 3. Deleting the delegate after the callback like `IdentityPtr->ClearOnLogoutCompleteDelegate_Handle()`
 
 ## My Functions
+There are two types of functions:
+1. Instantaneous
+2. Asynchronous with callbacks
 
+### Instantaneous
+They read the cached data like getting the cached friend list, avatars, user files. There is also functions like IsPlayerLoggedIn etc.
+Here we just get the online subsytem, get the desired interface, call the function in the API and return the values.
 
+### Asynchronous 
+These functions need to send request to the EOS servers and because of the latency can't directly return a value. Therefore we asign delegated functions, that will be fiered when the server responds. Exemple of asynchronous functions are `CreateParty()` , `SearchEOSSession()`, `WriteSavegameObjectAsEOSUserFile()`.
+
+Here is the architechture:
+`void UEOS_Gameinstance::WriteSavegameObjectAsEOSUserFile(FTamBP[BP Delegate.Name], [Input Parameters])
+{
+    Get the subsystem
+    Get the interface(s)
+
+    Link [BP Delegate]
+    Link [DelegateHandle] with the [Handle Function]
+    Call the API function
+
+    return;
+}
+
+`
+
+# [Input Parameters]
+# [BP Delegate]
+# [Handle Function]
+# [BP Structs]
