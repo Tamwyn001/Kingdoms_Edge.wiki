@@ -90,6 +90,8 @@ We can here break down the elements:
     
      FOnCreateSessionComplete::FDelegate::CreateUObject(this, &UEOS_Gameinstance::[Handle Function])
 
+>🔥 Note that the linking is as explicitely written `Add`ed to all the linked functions, this means whenn calling two time the linking, the linked function will be called twice when the callback is fired. Therfore don´t forget to clear [Delegate Handle] from the [API Delegate] before linking a new [Handle Function].
+
 We need to store this in an [Delegate Handle].
 
      this->CreateSessionDelegateHandle = .. (*)
@@ -98,6 +100,8 @@ We need to store this in an [Delegate Handle].
 When the session is created, we want to unlink this delegate in order to save some memory.
 
      Session->ClearOnCreateSessionCompleteDelegate_Handle(this->[Delegate Handle]);
+
+
 
 ### Notation
 We usely have the following notation:
@@ -147,19 +151,38 @@ We then need to instanciate the delegate in the class after the declaration:
 ### Linking a [BP Delegate]
 To link the delegate we need to pass a reference to a Blueprint custom event with the same signature (= arguments) as the [BP Delegate].
 Useally these Delegates are linked just before calling an API function and after a successfull get of the interface:
+     
      void UEOS_Gameinstance::CreateEOSSession(const FDelegateEOSSessionCreated OnSessionCreated, ...)
      {
           IOnlineSubsystem* OnlineSubsystem = Online::GetSubsystem(this->GetWorld());
           IOnlineSessionPtr Session = OnlineSubsystem->GetSessionInterface();
+          
           DelegateEOSSessionCreated = OnSessionCreated;
+          Bind [API Delegate]
+          
+          Session->CreateSession(..);
      }
 
-Where 
-* FDelegateEOSSessionCreated OnSessionCreated is an [BP Delegate.class] with its [BP Delegate.var] exposed to the blueprint.
-* DelegateEOSSessionCreated is the [BP Delegate.class] interal to the cpp code.
+Where:
+
+* `FDelegateEOSSessionCreated OnSessionCreated` is an [BP Delegate.class] with its [BP Delegate.var] exposed to the blueprint.
+* `DelegateEOSSessionCreated` is the [BP Delegate.class] interal to the cpp code.
 
 This means, the linking is just the direct set of the cpp varaible by the BP exposed delegate.
 		
+### Executing a [BP Delegate]
+Once the delegate bound and the API function executed we can notify the BLueprint when the [Function Handle] is called back by the [API Delegate] from the EOS server.
+
+Usealy the [BP Delegate] parameters are the arguements of the [Function Handle]. Sometimes the signature of the [API Delegate] are a bit useless to return to the Blueprint so we don´t pass them to the [BP Delegate].
+The syntax to execute the delegate is:
+
+     void UEOS_Gameinstance::HandleCreateSessionCompleted(const FName SessionName, const bool bWasSuccessful)
+     {
+	...
+	DelegateEOSSessionCreated.ExecuteIfBound(bWasSuccessful,-1);
+     }
+Where here the `[BP Delegate.param_1.class]` was a `bool `and `[BP Delegate.param_2.class]` an `int32`.
+
 
 ## [Handle Function]
 ## [Handle Parameters]
