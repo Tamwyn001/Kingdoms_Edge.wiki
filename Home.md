@@ -8,7 +8,7 @@ Here I'll write in which format the methodes are written. What do we have to do 
 Go to [Cpp Architecture](https://github.com/Tamwyn001/Kingdoms_Edge/wiki/Cpp-Architecture) page!
 
 # Blueprint
-This part is mainly for me not to forget how my systems works. For ex. I don't remember with function does what for the code of heroes.. xD
+This part is mainly for me not to forget how my systems works. For ex. I don't remember which function does what for the code of the heroes.. xD
 
-cheers,
+have a nice exploration..
 Tamwyn
