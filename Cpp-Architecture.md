@@ -217,6 +217,11 @@ and,
 
 As sayed in the architecture tab, the [Handle Function] is sometimes not explicitely declared but passed directly as a parameter of the functions. If the API Function explicitely need an `FDelegateHandle` in the arguements, we skip the linking with the [API Delegate] and pass the [Handle Function] definition in the arguement.
 
+	CreateParty(Params..., FOnJoinPartyComplete::CreateLambda([this]([Input Parameters]) {[Handle Function] corps like calling the [BP Delegate]...
+						})));
+
+No [API Delegate] unlinking is necessary as we didn´t linked anything.
+
 ## [BP Struct]
 The Blueprint Structures are used to expose or pass variables that are not supposed to be exposed. They are defined in the header `.h`.
 
