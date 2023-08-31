@@ -88,7 +88,7 @@ We can here break down the elements:
 * `AddOnCreateSessionCompleteDelegate_Handle` is the [API Delegate]
 * `FOnCreateSessionComplete` will create a delegate with requested inputs with a [Handle Function] that matches these inputs. Therefore we use:
     
-      FOnCreateSessionComplete::FDelegate::CreateUObject(this, &UEOS_Gameinstance::[Handle Function])
+     FOnCreateSessionComplete::FDelegate::CreateUObject(this, &UEOS_Gameinstance::[Handle Function])
 
 We need to store this in an [Delegate Handle].
 
