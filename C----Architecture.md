@@ -44,7 +44,7 @@ Here is the architechture:
        Get the interface(s)
 
        Link [BP Delegate]
-       Link [Delegate Handle] with the [Handle Function]
+       Link [Delegate Handle] to the [API Delegate] with the [Handle Function]
        Call the API function
 
        return;
@@ -61,7 +61,7 @@ Here is the architechture:
        return;
      }
 
-
+## [API Delegate]
 ## [Delegate Handle]
 ## [Input Parameters]
 ## [BP Delegate]
