@@ -121,15 +121,45 @@ We use the following sytaxein the argument of an Blueprint exposed methode.
 ## [BP Delegate]
 When the servers fires a delegate, we saw taht we cath it in th cpp code. At the moment, the blueprint isn´t able to notice that something happend. Therefore we can link a custom event to the function that will be executed by the cpp code, we the callback fires.
 
-These delegates are classes that are initilasied by a macro according to the number of argument:
-     
-     DECLARE_DYNAMIC_DELEGATE_[Param]([BP Delegate.class], [BP Delegate.param_1.class], [BP Delegate.param_1.name],..)
+We define here the following documentation attributes:
+* [BP Delegate.name] : The name of the delegate like "EOSSessionCreated"
+* [BP Delegate.class] : The class of the delegate in form `FDelegate[BP Delegate.name]`
+* [BP Delegate.var] : The variable name of the delegate in form `Delegate[BP Delegate.name]`
+* [BP Delegate.param_i.class] : The class of an arguement of the delegate like `bool`, `FUniqueNetIdRepl &`
+* [BP Delegate.param_i.name] : The name of the argument of the delegate like "Result"
 
-[Param] is the number of arguement of the delegate. The engine made macros implements:
-> OneParam
->TwoParams
->...
->HeightParams
+
+These delegates are classes that are declared by a macro according to the number of argument:
+     
+     DECLARE_DYNAMIC_DELEGATE_[NumParam]([BP Delegate.class], [BP Delegate.param_1.class], [BP Delegate.param_1.name], [BP Delegate.param_2.class], [BP Delegate.param_2.name], ..)
+
+[NumParam] is the number of arguement of the delegate. The engine made the following macros implementations:
+* `OneParam`
+* `TwoParams`
+* ...
+* `HeightParams`
+
+We then need to instanciate the delegate in the class after the declaration:
+
+     UPROPERTY()
+     [BP Delegate.class] [BP Delegate.var];
+
+### Linking a [BP Delegate]
+To link the delegate we need to pass a reference to a Blueprint custom event with the same signature (= arguments) as the [BP Delegate].
+Useally these Delegates are linked just before calling an API function and after a successfull get of the interface:
+     void UEOS_Gameinstance::CreateEOSSession(const FDelegateEOSSessionCreated OnSessionCreated, ...)
+     {
+          IOnlineSubsystem* OnlineSubsystem = Online::GetSubsystem(this->GetWorld());
+          IOnlineSessionPtr Session = OnlineSubsystem->GetSessionInterface();
+          DelegateEOSSessionCreated = OnSessionCreated;
+     }
+
+Where 
+* FDelegateEOSSessionCreated OnSessionCreated is an [BP Delegate.class] with its [BP Delegate.var] exposed to the blueprint.
+* DelegateEOSSessionCreated is the [BP Delegate.class] interal to the cpp code.
+
+This means, the linking is just the direct set of the cpp varaible by the BP exposed delegate.
+		
 
 ## [Handle Function]
 ## [Handle Parameters]
