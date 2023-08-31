@@ -130,7 +130,7 @@ We define here the following documentation attributes:
 ### 🖊️ Notation
 We use the following syntaxe for the of an Blueprint exposed arguements.
 
-* Input: `const [BP_Input Parameter.Class] [BP_Input Parameter.Name], ...`
+* Input: `const [BP_Input Parameter.Class] [BP_Input Parameter.Name], ...` For other than `bool`, `unit32`, `FString`and all those "native" classes, I recommand to use a ref `&`. The const is in this case important, otherwise it will be interprated as an input.
 * Outputs `[BP_Input Parameter.Class] [BP_Input Parameter.Name]&, ..`
 
 
