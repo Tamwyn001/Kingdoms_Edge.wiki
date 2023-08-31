@@ -64,7 +64,7 @@ Here is the architechture:
 # Data Type
 ## [API Delegate]
 The API Delegates are classes that the server calls when he wants to send the result of a request (callback). They are provided under the Interfaces.
-We will here take the exemple of IOnlineSessionPtr::CreateSession().
+We will here take the exemple of `IOnlineSessionPtr::CreateSession()`.
 
 ### Link to a [Handle Function]
 When the callback is fired, we need to execute a methode to handle the result. There we link a [Handle Function].
@@ -73,6 +73,7 @@ When the callback is fired, we need to execute a methode to handle the result. T
 We can here break down the elements:
 * `AddOnCreateSessionCompleteDelegate_Handle` is the [API Delegate]
 * `FOnCreateSessionComplete` will create a delegate with requested inputs with a [Handle Function] that matches these inputs. Therefore we use 
+    
     FOnCreateSessionComplete::FDelegate::
 				CreateUObject(this, &UEOS_Gameinstance::[Handle Function])
 
