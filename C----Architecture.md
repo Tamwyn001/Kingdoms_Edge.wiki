@@ -38,8 +38,9 @@ These functions need to send request to the EOS servers and because of the laten
 
 Here is the architechture:
 `   
-   void UEOS_Gameinstance::WriteSavegameObjectAsEOSUserFile(FTamBP[BP Delegate.Name], [Input Parameters])
-   {
+
+    void UEOS_Gameinstance::WriteSavegameObjectAsEOSUserFile(FTamBP[BP Delegate.Name], [Input Parameters])
+    {
        Get the subsystem
        Get the interface(s)
 
@@ -48,7 +49,7 @@ Here is the architechture:
        Call the API function
 
        return;
-   }
+    }
 
 `
 ## [Delegate Handle]
