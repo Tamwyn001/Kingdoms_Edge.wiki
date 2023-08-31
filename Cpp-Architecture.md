@@ -62,11 +62,21 @@ Here is the architechture:
      }
 
 # Data Type
+
+## [Delegate Handle]
+These are Engine interal classes that discribes a delegate. We use them to store an [API delegate] (see later).
+We define here the following documentation attributes:
+* [Delegate Handle.Name] : The name of the delegate like "OnSessionCreated"
+
+### Notation
+* Instanciate `FDelagateHandle [Delegate Handle.Name]Delagatehandle`
+
+
 ## [API Delegate]
 The API Delegates are classes that the server calls when he wants to send the result of a request (callback). They are provided under the Interfaces.
 We will here take the exemple of `IOnlineSessionPtr::CreateSession()`.
 We define here the following documentation attributes:
-* [API Delegate.Name] : The name of the delegate like OnLoginComplete
+* [API Delegate.Name] : The name of the delegate like "OnLoginComplete"
 
 ### Link to a [Handle Function]
 When the callback is fired, we need to execute a methode to handle the result. There we link a [Handle Function].
@@ -79,7 +89,9 @@ We can here break down the elements:
 * `FOnCreateSessionComplete` will create a delegate with requested inputs with a [Handle Function] that matches these inputs. Therefore we use 
     
      FOnCreateSessionComplete::FDelegate::CreateUObject(this, &UEOS_Gameinstance::[Handle Function])
+
 We need to store this in an [Delegate Handle].
+
      this->CreateSessionDelegateHandle = .. (*)
 
 ### Unlink from an [Handle Function]
@@ -93,9 +105,17 @@ We usely have the following notation:
 * Delegate the [Handle Function] : `F[API Delegate.Name]`
 * Unlinking `Clear[API Delegate.Name]Delegate_Handle`
 
-## [Delegate Handle]
-These are Engine interal classes that discribes a delegate. We use them to store an API delegate.
-## [Input Parameters]
+## [Input Parameter]
+These are Unreal Engine C++ conventions for methodes inputs. They handle both inputs and outputs of a Blueprint funcrion.
+We define here the following documentation attributes:
+* [Input Parameters.Name] : The name of the input like "OnLoginComplete"
+* [Input Parameters.Class] : The class of the input like "FDelegateEOSSessionCreated"
+
+We use the following syntqc in the qrgument of an Blueprint exposed methode.
+*Input: const [BP_Input Parameter.Class] [BP_Input Parameter.Name], ...
+*Outputs [BP_Input Parameter.Class] [BP_Input Parameter.Name]&, ..
+
+
 ## [BP Delegate]
 ## [Handle Function]
 ## [Handle Parameters]
