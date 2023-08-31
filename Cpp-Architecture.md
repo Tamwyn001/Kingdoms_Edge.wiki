@@ -90,7 +90,7 @@ We can here break down the elements:
     
      FOnCreateSessionComplete::FDelegate::CreateUObject(this, &UEOS_Gameinstance::[Handle Function])
 
->🔥 Note that the linking is as explicitely written `Add`ed to all the linked functions, this means whenn calling two time the linking, the linked function will be called twice when the callback is fired. Therfore don´t forget to clear [Delegate Handle] from the [API Delegate] before linking a new [Handle Function].
+> 🔥 Note that the linking is as explicitely written `Add`ed to all the linked functions, this means whenn calling two time the linking, the linked function will be called twice when the callback is fired. Therfore don´t forget to clear [Delegate Handle] from the [API Delegate] before linking a new [Handle Function].
 
 We need to store this in an [Delegate Handle].
 
