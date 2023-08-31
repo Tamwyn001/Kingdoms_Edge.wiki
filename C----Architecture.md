@@ -37,9 +37,8 @@ Here we just get the online subsytem, get the desired interface, call the functi
 These functions need to send request to the EOS servers and because of the latency can't directly return a value. Therefore we asign delegated functions, that will be fiered when the server responds. Exemple of asynchronous functions are `CreateParty()` , `SearchEOSSession()`, `WriteSavegameObjectAsEOSUserFile()`.
 
 Here is the architechture:
-`   
 
-    void UEOS_Gameinstance::WriteSavegameObjectAsEOSUserFile(FTamBP[BP Delegate.Name], [Input Parameters])
+    void UEOS_Gameinstance::[BP Exposed Function](FTamBP[BP Delegate.Name], [Input Parameters])
     {
        Get the subsystem
        Get the interface(s)
@@ -51,9 +50,21 @@ Here is the architechture:
        return;
     }
 
-`
+    void UEOS_Gameinstance::[Handle Function]([Handle Parameters])
+    {
+       Get the subsystem
+       Get the interface(s)
+       Unlink [Delegate Handle] 
+       Reset [Delegate Handle] 
+       Execute [BP Delegate]
+       
+       return;
+     }
+
+
 ## [Delegate Handle]
 ## [Input Parameters]
 ## [BP Delegate]
 ## [Handle Function]
+## [Handle Parameters]
 ## [BP Structs]
