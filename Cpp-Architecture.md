@@ -137,6 +137,8 @@ We use the following syntaxe for the of an Blueprint exposed arguements.
 ## [BP Delegate]
 When the servers fires a delegate, we saw taht we cath it in th cpp code. At the moment, the Blueprint isn´t able to notice that something happend. Therefore we can link a custom event to the function that will be executed by the cpp code, we the callback fires.
 
+There are usealy declared after all the `[BP Strutc]`s and `[BP Enum]`s as there goal is to pass such infos to the Blueprint.
+
 We define here the following documentation attributes:
 * [BP Delegate.name] : The name of the delegate like "EOSSessionCreated"
 * [BP Delegate.class] : The class of the delegate in form `FDelegate[BP Delegate.name]`
