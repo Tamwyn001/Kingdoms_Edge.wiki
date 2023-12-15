@@ -4,4 +4,13 @@ Effects can be used to give the player temporary/permanent buff/weaknesses on ga
 
 * Implement the Effect interface
 
+
+* Redundant give [AC_EffectGiver]
+
+You should consider use the AC_EffectGiver for redundant give of the same set of effect. It Implements an array of effect to give each time it s triggered.
+
+The AC_Giver is linked to an owner: e.g. an affect area. To affect a new target, use `Want to Add effects`. It will give the effects or reinitialise them if already active on the target. It spaws an array of `EffectMaster Child BP` that act on one spoecific target.
+
+We may consider remove all the actives effect: `Want to remove all effects`
+
 * Area-specific Effects
