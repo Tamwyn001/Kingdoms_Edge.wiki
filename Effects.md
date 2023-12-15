@@ -13,4 +13,6 @@ The AC_Giver is linked to an owner: e.g. an affect area. To affect a new target,
 
 We may consider remove all the actives effect: `Want to remove all effects`
 
+All target stores its own active effect so the AC_EffectGiver can affect mutilpe target at the same time, then fetch the active effect on the target and reactivate them.
+
 ## Area-specific Effects
