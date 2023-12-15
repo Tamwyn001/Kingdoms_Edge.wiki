@@ -19,10 +19,44 @@ All target stores its own active effect so the AC_EffectGiver can affect mutilpe
 
 This Bp class implements an [AC_EffectGiver]. The arrea grow and retract, you can choose the speed and the radius of the area. In the cosmetic tab you can custumise the effect graphics and UI. Two child classes exits:
 
-### Instants effect area
+### Permanent effect in area
 
 This will active a set of effet as the target enters the radius and remove them on leaving the radius
 
 ### Area with duration
 
 The effects are added or resteed on entering the radius. On leaving it, it launches a timer in the effect. The effet then removes
+
+### Traps : One spontaneous activation
+
+You can choose the traps to activate the effect once the target walks on it.
+
+
+# Effect types
+
+Two kind of effcts:
+
+## Tickable
+
+Implements a tick tick intervall and is adjustable:
+
+* Fire: Tick damage
+
+## Single
+
+Just a child of effectMaster. Activates once:
+
+* Slime : Slowness
+* Blindness
+
+# Behaviour
+
+### Type
+* `With duration` : Auto destroy after a time is elapsed.
+* `Destroy With Authority`: Stays active until the event Effect on Clear (CALL ON THE INTERFACE) is fired.
+*` With Authority and Stop Duration` : Same as `Destroy With Authority` but it trigers a timer and destroy it after.
+
+### Concrete Effects 
+The array of all library effect to give: give the ID of the effect stored in DT_EffectInfos. Each BP is a set a effects with different intensities.
+
+
