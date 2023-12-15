@@ -58,5 +58,10 @@ Just a child of effectMaster. Activates once:
 
 ### Concrete Effects 
 The array of all library effect to give: give the ID of the effect stored in DT_EffectInfos. Each BP is a set a effects with different intensities.
+DO NOT WRITE CONTENT: Use` Add float to concert effet / Integer`
+Possible key atm are:
+* fDamage
+* fMoveSpeed
 
+=> EACH TARGET SHOULD HANDLE THE CONCRETE EFFECT, SPLIT THE KEY=VALUE AND SWITCH ON THE PARAMETERS 
 
