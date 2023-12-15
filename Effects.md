@@ -17,7 +17,7 @@ All target stores its own active effect so the AC_EffectGiver can affect mutilpe
 
 ## Area-specific Effects
 
-This Bp class implements an [AC_EffectGiver]. The arrea grow and retract, you can choose the speed and the radius of the area. Two chilkd classes exits:
+This Bp class implements an [AC_EffectGiver]. The arrea grow and retract, you can choose the speed and the radius of the area. In the cosmetic tab you can custumise the effect graphics and UI. Two child classes exits:
 
 ### Instants effect area
 
