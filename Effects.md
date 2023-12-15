@@ -2,10 +2,10 @@ Effects can be used to give the player temporary/permanent buff/weaknesses on ga
 
 # Add an effect to an actor:
 
-* Implement the Effect interface
+## Implement the Effect interface
 
 
-* Redundant give [AC_EffectGiver]
+## Redundant give [AC_EffectGiver]
 
 You should consider use the AC_EffectGiver for redundant give of the same set of effect. It Implements an array of effect to give each time it s triggered.
 
@@ -13,4 +13,4 @@ The AC_Giver is linked to an owner: e.g. an affect area. To affect a new target,
 
 We may consider remove all the actives effect: `Want to remove all effects`
 
-* Area-specific Effects
+## Area-specific Effects
