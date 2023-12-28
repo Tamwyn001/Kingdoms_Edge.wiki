@@ -4,8 +4,10 @@ Effects can be used to give the player temporary/permanent buff/weaknesses on ga
 The actor should implement a subsystem `Subsystem_EffectManager`. This is the authority for the effect applied and cleard on an actor.
 Call `GiveEffectToTarget`. An effect is a class an init parameter such as `start on spawn`, `duration` and `type`. A `context` can be used to track the effect. (e.g. the player leaves an aera so we call of effect of the area.)
 
-###Known contexts:
+### Known contexts:
 * EffectArea_{Area GUID}
+
+You can then remove an effect with `Remove Effect from target` or remove all the effects from a context `Remove all effects in context`.
 ## Implement the Effect interface
 ..
 
