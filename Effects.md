@@ -69,5 +69,5 @@ Possible key atm are:
 * fDamage
 * fMoveSpeed
 
-=> EACH TARGET SHOULD HANDLE THE CONCRETE EFFECT, SPLIT THE KEY=VALUE AND SWITCH ON THE PARAMETERS 
+The `Subsystem_EffectManager` addapts it authomatically to the targer.
 
